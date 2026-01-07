@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقع DARK - </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-red: #c20a0a;
+            --dark-red: #9c0000;
+            --primary-black: #111111;
+            --light-black: #222222;
+            --primary-white: #ffffff;
+            --light-gray: #f5f5f5;
+        }
+        
+        body {
+            background-color: var(--primary-white);
+            color: var(--primary-black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* التصميم العام */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* الهيدر */
+        header {
+            background-color: var(--primary-black);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-white);
+        }
+        
+        .logo span {
+            color: var(--primary-red);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-right: 25px;
+        }
+        
+        nav ul li:last-child {
+            margin-right: 0;
+        }
+        
+        nav ul li a {
+            color: var(--primary-white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            padding: 8px 5px;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-red);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: var(--primary-red);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .menu-toggle {
+            display: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* قسم الهيرو */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--primary-white);
+            padding: 180px 0 120px;
+            margin-top: 80px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .hero h1 span {
+            color: var(--primary-red);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: #ddd;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-red);
+            color: var(--primary-white);
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary-red);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn:hover {
+            background-color: transparent;
+            color: var(--primary-red);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(194, 10, 10, 0.2);
+        }
+        
+        /* الأقسام */
+        section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--primary-black);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 70%;
+            height: 4px;
+            background-color: var(--primary-red);
+            bottom: 0;
+            left: 15%;
+        }
+        
+        .section-title p {
+            color: #555;
+            max-width: 700px;
+            margin: 20px auto 0;
+            font-size: 1.2rem;
+        }
+        
+        /* قسم الميزات */
+        .features {
+            background-color: var(--light-gray);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .feature-card {
+            background-color: var(--primary-white);
+            border-radius: 10px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--primary-red);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            font-size: 3.5rem;
+            color: var(--primary-red);
+            margin-bottom: 25px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary-black);
+        }
+        
+        .feature-card p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        /* قسم العرض */
+        .showcase {
+            background-color: var(--primary-white);
+        }
+        
+        .showcase-content {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 50px;
+        }
+        
+        .showcase-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .showcase-text h3 {
+            font-size: 2.5rem;
+            color: var(--primary-black);
+            margin-bottom: 25px;
+            line-height: 1.3;
+        }
+        
+        .showcase-text h3 span {
+            color: var(--primary-red);
+        }
+        
+        .showcase-text p {
+            color: #555;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .showcase-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            transition: all 0.5s ease;
+        }
+        
+        .showcase-image:hover {
+            transform: rotate(3deg) scale(1.03);
+        }
+        
+        .showcase-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* قسم الحقوق */
+        .rights {
+            background-color: var(--primary-black);
+            color: var(--primary-white);
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .rights-content {
+            border-top: 2px solid var(--primary-red);
+            padding-top: 30px;
+        }
+        
+        .rights h3 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-white);
+        }
+        
+        .rights h3 span {
+            color: var(--primary-red);
+        }
+        
+        .rights p {
+            font-size: 1.3rem;
+            color: #ddd;
+            margin-bottom: 15px;
+        }
+        
+        .rights-year {
+            font-size: 6rem;
+            font-weight: 900;
+            color: var(--primary-red);
+            opacity: 0.7;
+            line-height: 1;
+            margin: 20px 0;
+        }
+        
+        .signature {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 2.5rem;
+            color: var(--primary-white);
+            margin-top: 30px;
+            display: inline-block;
+            padding: 10px 30px;
+            border: 2px solid var(--primary-red);
+            border-radius: 10px;
+        }
+        
+        /* الفوتر */
+        footer {
+            background-color: var(--light-black);
+            color: var(--primary-white);
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-black);
+            color: var(--primary-white);
+            border-radius: 50%;
+            margin: 0 10px;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary-red);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            color: #aaa;
+            font-size: 1.1rem;
+        }
+        
+        /* التجاوب */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 80px;
+                right: -100%;
+                flex-direction: column;
+                background-color: var(--primary-black);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                padding: 20px 0;
+            }
+            
+            nav ul.active {
+                right: 0;
+            }
+            
+            nav ul li {
+                margin: 15px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .rights-year {
+                font-size: 4rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            section {
+                padding: 70px 0;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+            
+            .rights-year {
+                font-size: 3rem;
+            }
+            
+            .signature {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">D<span>A</span>RK</div>
+                
+                <div class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                
+                <nav>
+                    <ul id="navMenu">
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#features">الميزات</a></li>
+                        <li><a href="#showcase">العرض</a></li>
+                        <li><a href="#rights">الحقوق</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم الهيرو -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>الموقع<span>يعمل</span>بنجاح</h1>
+            <p>هذا الموقع تم تصميمه بواسطة داركــ.</p>
+            <a href="#features" class="btn">اكتشف المزيد</a>
+        </div>
+    </section>
+
+    <!-- قسم الميزات -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>ميزات التصميم</h2>
+                <p>تصميم مميز يجمع بين الجمالية والوظيفية بألوان تعبر عن القوة والأناقة</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>لوحة ألوان متجانسة</h3>
+                    <p>مزيج مثالي من الأحمر والأبيض والأسود يخلق تبايناً قوياً وجذاباً للعين، مع الحفاظ على الانسجام البصري.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>تصميم يعكس الشخصية</h3>
+                    <p>كل عنصر في الموقع يعبر عن المزاج الشخصي والأسلوب الفريد، مما يمنح الزائر تجربة متفردة.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>أداء سريع وفعال</h3>
+                    <p>تصميم خفيف وسريع التحميل مع الحفاظ على الجمالية البصرية، مما يضمن تجربة مستخدم ممتازة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم العرض -->
+    <section class="showcase" id="showcase">
+        <div class="container">
+            <div class="showcase-content">
+                <div class="showcase-text">
+                    <h3>التصميم <span>بلمسة DARK</span> الفريدة</h3>
+                    <p>هذا الموقع يمزج بين الحداثة والشخصية بأسلوب يعكس الروح المعاصرة. الألوان الحادة والخطوط الواضحة تخلق تجربة بصرية قوية تترك انطباعاً لا ينسى.</p>
+                    <p>كل تفصيل في التصميم تم اختياره بعناية ليعبر عن مزاج محدد وشخصية فريدة، مع الحفاظ على المعايير العالمية لتصميم الويب.</p>
+                    <a href="#rights" class="btn">تعرف على الحقوق</a>
+                </div>
+                
+                <div class="showcase-image">
+                    <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1064&q=80" alt="تصميم موقع DARK">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الحقوق -->
+    <section class="rights" id="rights">
+        <div class="container">
+            <h3>حقوق التصميم <span>محفوظة</span></h3>
+            <p>تم تصميم هذا الموقع بأكمله بواسطة DARK</p>
+            <div class="rights-year">2026</div>
+            <p>جميع الحقوق محفوظة لصاحب التصميم</p>
+            <p>لا يسمح بنسخ أو إعادة إنتاج أي جزء من هذا التصميم دون إذن كتابي مسبق</p>
+            <div class="signature">DARK Design</div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-behance"></i></a>
+                <a href="#"><i class="fab fa-dribbble"></i></a>
+            </div>
+            <div class="copyright">
+                &copy; 2026 DARK Design. جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // القائمة المتحركة
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            menuToggle.innerHTML = navMenu.classList.contains('active') ? 
+                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+        
+        // إغلاق القائمة عند النقر على رابط
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // تأثيرات التمرير السلس
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // تأثير الظهور عند التمرير
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+        
+        // مراقبة العناصر لإضافة تأثيرات
+        document.querySelectorAll('.feature-card, .showcase-image, .rights-year').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // تغيير لون الهيدر عند التمرير
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if(window.scrollY > 100) {
+                header.style.backgroundColor = 'rgba(17, 17, 17, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.backgroundColor = 'var(--primary-black)';
+                header.style.backdropFilter = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
